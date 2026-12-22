@@ -8,27 +8,29 @@ load_dotenv()
 client = Anthropic()
 
 tools = [
-    {
+    {#tool 1:get_today
         "name": "get_today",
-        "description": "Use this tool when you need to know today's date.",
+        "description": "returns the date of today,use this tool when you want to know what the date is today",
         "input_schema": {
             "type": "object",
             "properties": {},
             "required": [],
         },
     },
-    {
+
+    {#tool 2:get_courses
         "name": "get_courses",
-        "description": "Use this tool when the user asks which courses exist or wants a list of all courses.",
+        "description": "returns a list of all the courses,use when you need to know what courses you have",
         "input_schema": {
             "type": "object",
             "properties": {},
             "required": [],
         },
     },
-    {
+
+    {#tool 3:get_assignments
         "name": "get_assignments",
-        "description": "Use this tool when you need the assignments and due dates for a specific course.",
+        "description": "gets course name , and returns a list of assignments and their date",
         "input_schema": {
             "type": "object",
             "properties": {
@@ -42,6 +44,8 @@ tools = [
     },
 ]
 
+
+#A dict that maps a tool name to an implementation
 tool_impls = {
     "get_today": get_today,
     "get_courses": get_courses,
@@ -51,23 +55,24 @@ tool_impls = {
 
 def run_with_tools(user_message: str) -> str:
     messages = [{"role": "user", "content": user_message}]
-    llm_calls = 0
+    llm_calls = 0 #count how many times the loop called to the Api's model 
     total_input_tokens = 0
     tools_used = []
 
-    while True:
+
+    while True:#infinite loop - because we dont know how much iterations the model will do to answer about user question.
         llm_calls += 1
-        response = client.messages.create(
+        response = client.messages.create( 
             model="claude-sonnet-4-20250514",
             max_tokens=1024,
             tools=tools,
             messages=messages,
         )
 
-        input_tokens = response.usage.input_tokens
+        input_tokens = response.usage.input_tokens #pulls out from the LLM'S answer the number of input tokens that sent to him in this iteration
         total_input_tokens += input_tokens
 
-        print(f"1- stop reason: {response.stop_reason} | input_tokens: {input_tokens}")
+        print(f"1- stop reason: {response.stop_reason} | input_tokens: {input_tokens}") #prints the stop reason : end_turn or tool_use , and num of input tokens
         print(f"2- response.content: {response.content}")
 
         if response.stop_reason == "end_turn":
@@ -81,9 +86,9 @@ def run_with_tools(user_message: str) -> str:
 
         messages.append({"role": "assistant", "content": response.content})
 
-        tool_results = []
+        tool_results = [] #to collect all the results of the tools that run in this round
         for block in response.content:
-            if block.type == "tool_use":
+            if block.type == "tool_use": #extracting the details from the model's request
                 tool_name = block.name
                 tool_input = block.input
                 tools_used.append(tool_name)
@@ -91,7 +96,7 @@ def run_with_tools(user_message: str) -> str:
                 print(f" -> calling {tool_name}({tool_input})")
 
                 func = tool_impls[tool_name]
-                result = func(**tool_input)
+                result = func(**tool_input) #unpacking the dict to parameters with a name
 
                 tool_results.append(
                     {
