@@ -1,4 +1,14 @@
 [
-  {"course": "AI-Driven Programming", "title": "MCP Exercise",
-   "due": "2027-01-05", "weight": 15}
+  {
+    "course": "AI-Driven Programming",
+    "title": "MCP Exercise",
+    "due": "2027-01-05",
+    "weight": 15
+  },
+  {
+    "course": "Operating Systems",
+    "title": "Forks and Exec",
+    "due": "2027-01-08",
+    "weight": 3.5
+  }
 ]
