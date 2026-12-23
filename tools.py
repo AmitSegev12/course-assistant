@@ -1,3 +1,4 @@
+from langchain_core.tools import tool
 from datetime import date,timedelta
 from pathlib import Path
 import json
@@ -9,11 +10,12 @@ COURSES_FILE = DATA_DIR / "courses.json"
 ASSIGNMENTS_FILE = DATA_DIR / "assignments.json"
 NOTES_FILE = "data/notes.json"
 
+@tool
 def get_today() -> str :
     '''returns the date of today,use this tool when you want to know what the date is today'''
     return date.today().isoformat()
 
-
+@tool
 def get_courses() -> list :
     '''returns a list of all the courses,use when you need to know what courses you have'''
     try:
@@ -27,6 +29,7 @@ def get_courses() -> list :
     except Exception as e:
         return f"Error reading courses: {e}"
 
+@tool
 def get_assignments(course_name: str) -> list | str :
     '''gets course name , and returns a list of assignments and their date'''
 
@@ -58,7 +61,7 @@ def get_assignments(course_name: str) -> list | str :
         return f"Error reading assignments: {e}"
 
 
-
+@tool
 def get_upcoming_deadlines(days:int) -> list :
     '''gets amount of days, and returns a list of the assignments that their deadline is the days'''
     try:
@@ -84,7 +87,7 @@ def get_upcoming_deadlines(days:int) -> list :
         return f"error:{e}"
             
 
-
+@tool
 def add_course(name:str , lecturer:str , credits:int) -> str :
     '''gets course name , the name of the lecturer , and num of credits , returns a string with successfully or error'''
     try:
@@ -119,6 +122,7 @@ def add_course(name:str , lecturer:str , credits:int) -> str :
         return f"Error adding course: {e}"
         
 
+@tool
 def add_assignment(course_name:str , title:str , due_date:str ,weight:float) -> str :
     '''gets course name, title , his due_date and weight , returns a string with successfully or error'''
     try:
@@ -152,7 +156,7 @@ def add_assignment(course_name:str , title:str , due_date:str ,weight:float) -> 
         return f"Error adding assignment:{e}"
 
 
-
+@tool
 def add_note(course_name:str , note:str) -> int :
     '''gets coure name , note , and returns a 1 for confirmation'''
     try:
