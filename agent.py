@@ -28,11 +28,11 @@ for prompt_text in test_prompts:
         {"messages":[{"role":"user",
         "content":prompt_text}]})
 
-    tools_used = []
-    for msg in result["messages"]:
-        if getattr(msg, "tool_calls", None):
-            for tc in msg.tool_calls:
-                tools_used.append(tc["name"])
+    tools_used = [] #initializing new empty list to each request
+    for message in result["messages"]:
+        if getattr(message, "tool_calls", None):
+            for tool_call in message.tool_calls:
+                tools_used.append(tool_call["name"])
 
-    print("Tools used (in order):", tools_used)
+    print("Tools used (in order):", tools_used) #prints the ordered list of the tools invoked for this prompt
     print("Answer:", result["messages"][-1].content)
