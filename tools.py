@@ -88,74 +88,65 @@ def get_upcoming_deadlines(days:int) -> list :
             
 
 @tool
-def add_course(name:str , lecturer:str , credits:int) -> str :
-    '''gets course name , the name of the lecturer , and num of credits , returns a string with successfully or error'''
+def add_course(name: str, lecturer: str, credits: int) -> str:
+    """Add a new course to courses.json. Use when the user asks to add a course."""
     try:
-        #at first , we need to read from the file , before we are going to write him.
         with open(COURSES_FILE, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        
-    
-        #check if course already exists:
-        for course in data:
-            #if course already in data , print error message
-            if course["name"]==name:
-                return f"Course {name} already exists!\n"
-        
-        #create a new dict(json format) for the new course we want add to the courses
-        new_course = {
-            "name":name,
-            "lecturer": lecturer,
-            "credits" : credits,
-        }
+            courses = json.load(f)
 
-        #append the new course to the list 
-        data.append(new_course)
+        #-------------------4.2--------------------------
+        # Reject duplicate course (exact match)
+        for course in courses:
+            if course["name"] == name:
+                return f"Error: Course '{name}' already exists."
+        #-------------------4.2--------------------------
 
-        #use funstion json.dump that gets python object and convert him to open file at JSON format
-        with open(COURSES_FILE,"w",encoding="utf-8") as f:
-            data = json.dump(data,f,ensure_ascii=False, indent=2)
-        
+        courses.append({"name": name, "lecturer": lecturer, "credits": credits})
+        with open(COURSES_FILE, "w", encoding="utf-8") as f:
+            json.dump(courses, f, ensure_ascii=False, indent=2)
+
         return f"Course '{name}' added successfully."
-    
     except Exception as e:
         return f"Error adding course: {e}"
         
 
 @tool
-def add_assignment(course_name:str , title:str , due_date:str ,weight:float) -> str :
-    '''gets course name, title , his due_date and weight , returns a string with successfully or error'''
+def add_assignment(course_name: str, title: str, due_date: str, weight: float) -> str:
+    """Add a new assignment to an existing course. Use when the user asks to add an assignment."""
     try:
-        #at first , we need to read from the file , before we are going to write him.
+        #-------------------4.2--------------------------
+        # 1. Verify course exists (exact match, no fuzzy/partial matching)
+        with open(COURSES_FILE, "r", encoding="utf-8") as f:
+            courses = json.load(f)
+
+        if not any(course["name"] == course_name for course in courses):
+            return f"Error: Course '{course_name}' does not exist. Cannot add assignment."
+        #-------------------4.2--------------------------
+
+        # 2. Load existing assignments
         with open(ASSIGNMENTS_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-        
-        #check if assignment already exists
-        for assignment in data:
-            if assignment["title"]==title and assignment["course"]==course_name:
-                return f"Assignment {title} already exists!\n"
-        
-        #create a new dict(json format) for the new assignment we want add 
-        new_assignment={
-            "course":course_name,
-            "title":title,
-            "due_date":due_date,
-            "weight":weight
-        }
 
-        #append the new assignment to the assingments lists
+        # Check if assignment already exists
+        for assignment in data:
+            if assignment["title"] == title and assignment["course"] == course_name:
+                return f"Assignment '{title}' already exists in course '{course_name}'."
+
+        new_assignment = {
+            "course": course_name,
+            "title": title,
+            "due": due_date,  
+            "weight": weight
+        }
         data.append(new_assignment)
 
-        #use funstion json.dump that gets python object and convert him to open file at JSON format
-        with open(ASSIGNMENTS_FILE,"w",encoding="utf-8") as f:
-            json.dump(data,f,ensure_ascii=False, indent=2)
-        
-        return f"Assignment {title} added successfully!\n"
-    
+        with open(ASSIGNMENTS_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+
+        return f"Assignment '{title}' added to '{course_name}' successfully."
     except Exception as e:
-        return f"Error adding assignment:{e}"
-
-
+        return f"Error adding assignment: {e}"
+    
 @tool
 def add_note(course_name:str , note:str) -> int :
     '''gets coure name , note , and returns a 1 for confirmation'''

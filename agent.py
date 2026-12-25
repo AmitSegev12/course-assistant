@@ -5,12 +5,21 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+#-------------------4.1--------------------------
+system_prompt=(
+        "You are a course assistant. Use the tools to answer. "
+        "Do NOT add a course that already exists. "
+        "Do NOT add an assignment to a course that does not exist."
+    )
+#-------------------4.1--------------------------
+
 #create agent with the model , tools and system prompt
 agent=create_agent(
     model = "claude-sonnet-4-6",
     tools = [ get_today , get_courses , get_assignments ,get_upcoming_deadlines,add_course,add_assignment,add_note],
-    system_prompt = "You are a course assistant. Use the tools to answer"
+    system_prompt = system_prompt
 )
+
 
 #run 6 requests
 test_prompts = [
