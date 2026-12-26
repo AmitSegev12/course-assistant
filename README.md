@@ -19,7 +19,7 @@
 
 1. **שיבוט הריפוזיטורי וכניסה לתיקייה:**
    ```bash
-   git clone <REPO_URL>
+   git clone <https://github.com/AmitSegev12/course-assistant>
    cd course-assistant
 
 2.**להרצת הסוכן**
