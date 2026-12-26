@@ -63,7 +63,7 @@ def run_with_tools(user_message: str) -> str:
     while True:#infinite loop - because we dont know how much iterations the model will do to answer about user question.
         llm_calls += 1
         response = client.messages.create( 
-            model="claude-sonnet-4-20250514",
+            model="claude-sonnet-4-6",
             max_tokens=1024,
             tools=tools,
             messages=messages,

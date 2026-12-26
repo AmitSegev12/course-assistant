@@ -1,5 +1,5 @@
 from langchain.agents import create_agent
-from tools import get_today , get_courses , get_assignments ,get_upcoming_deadlines,add_course,add_assignment,add_note
+from tools import get_today, get_courses , get_assignments ,get_upcoming_deadlines,add_course,add_assignment,add_note
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -16,7 +16,7 @@ system_prompt=(
 #create agent with the model , tools and system prompt
 agent=create_agent(
     model = "claude-sonnet-4-6",
-    tools = [ get_today , get_courses , get_assignments ,get_upcoming_deadlines,add_course,add_assignment,add_note],
+    tools = [get_today,get_courses , get_assignments ,get_upcoming_deadlines,add_course,add_assignment,add_note],
     system_prompt = system_prompt
 )
 
@@ -29,6 +29,8 @@ test_prompts = [
     "הוסיפו את הקורס אתיקה שוב",
     "לקורס מערכות הפעלה הוסיפו מטלה ‘תרגיל 1’ לתאריך 20.1, משקל 5",
     "מה צריך להגיש בחודש הקרוב?"
+    #"מה המטלות בקורס AI-Driven Programming?"
+    #"ומתי צריך להגיש את הראשונה?"
 ]
 
 for prompt_text in test_prompts:

@@ -12,7 +12,7 @@ NOTES_FILE = "data/notes.json"
 
 @tool
 def get_today() -> str :
-    '''returns the date of today,use this tool when you want to know what the date is today'''
+    '''returns the date of today like YYYY-MM-DD,use this tool when you want to know what the date is today'''
     return date.today().isoformat()
 
 @tool
@@ -112,7 +112,7 @@ def add_course(name: str, lecturer: str, credits: int) -> str:
 
 @tool
 def add_assignment(course_name: str, title: str, due_date: str, weight: float) -> str:
-    """Add a new assignment to an existing course. Use when the user asks to add an assignment."""
+    """Add a new assignment to an existing course. Use when the user asks to add an assignment.due_date must be in YYYY-MM-DD format."""
     try:
         #-------------------4.2--------------------------
         # 1. Verify course exists (exact match, no fuzzy/partial matching)

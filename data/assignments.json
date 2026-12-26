@@ -10,5 +10,17 @@
     "title": "Forks and Exec",
     "due": "2027-01-08",
     "weight": 3.5
+  },
+  {
+    "course": "מערכות הפעלה",
+    "title": "תרגיל 1",
+    "due_date": "20.1",
+    "weight": 5.0
+  },
+  {
+    "course": "אתיקה",
+    "title": "תרגיל בית 1",
+    "due": "2027-01-15",
+    "weight": 10.0
   }
 ]

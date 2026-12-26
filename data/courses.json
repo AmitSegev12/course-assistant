@@ -18,5 +18,10 @@
     "name": "Algorithms",
     "lecturer": "D.r Dganit Armon",
     "credits": 3
+  },
+  {
+    "name": "אתיקה",
+    "lecturer": "ד״ר דוד שטטר",
+    "credits": 2
   }
 ]
