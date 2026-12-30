@@ -30,8 +30,6 @@ test_prompts = [
     "Add the course Ethics again",
     "For the course Operating Systems, add an assignment 'Exercise 1' due on 20.1, weight 5",
     "What is due in the upcoming month?",
-    #"מה המטלות בקורס AI-Driven Programming?"
-    #"ומתי צריך להגיש את הראשונה?"
 ]
 
 for prompt_text in test_prompts:
