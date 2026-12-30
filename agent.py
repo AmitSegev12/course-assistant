@@ -2,6 +2,7 @@ from langchain.agents import create_agent
 from tools import get_today, get_courses , get_assignments ,get_upcoming_deadlines,add_course,add_assignment,add_note
 from dotenv import load_dotenv
 
+
 load_dotenv()
 
 
