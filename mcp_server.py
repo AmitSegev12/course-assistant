@@ -1,21 +1,23 @@
-from langchain_core.tools import tool
+from mcp.server import MCPServer
 from datetime import date,timedelta
 from pathlib import Path
 import json
 import os
 
+mcp = MCPServer("courses")
+
 #הגדרת הנתיב לקבצי הנתונים שנבנה ביחס למיקום הקובץ
 DATA_DIR = Path(__file__).parent / "data"
 COURSES_FILE = DATA_DIR / "courses.json"
 ASSIGNMENTS_FILE = DATA_DIR / "assignments.json"
-NOTES_FILE = "data/notes.json"
+NOTES_FILE = DATA_DIR / "notes.json"
 
-@tool
+@mcp.tool()
 def get_today() -> str :
     '''returns the date of today like YYYY-MM-DD,use this tool when you want to know what the date is today'''
     return date.today().isoformat()
 
-@tool
+@mcp.tool()
 def get_courses() -> list :
     '''returns a list of all the courses,use when you need to know what courses you have'''
     try:
@@ -29,7 +31,7 @@ def get_courses() -> list :
     except Exception as e:
         return f"Error reading courses: {e}"
 
-@tool
+@mcp.tool()
 def get_assignments(course_name: str) -> list | str :
     '''gets course name , and returns a list of assignments and their date'''
 
@@ -61,7 +63,7 @@ def get_assignments(course_name: str) -> list | str :
         return f"Error reading assignments: {e}"
 
 
-@tool
+@mcp.tool()
 def get_upcoming_deadlines(days:int) -> list :
     '''gets amount of days, and returns a list of the assignments that their deadline is the days'''
     try:
@@ -87,7 +89,7 @@ def get_upcoming_deadlines(days:int) -> list :
         return f"error:{e}"
             
 
-@tool
+@mcp.tool()
 def add_course(name: str, lecturer: str, credits: int) -> str:
     """Add a new course to courses.json. Use when the user asks to add a course."""
     try:
@@ -110,7 +112,7 @@ def add_course(name: str, lecturer: str, credits: int) -> str:
         return f"Error adding course: {e}"
         
 
-@tool
+@mcp.tool()
 def add_assignment(course_name: str, title: str, due_date: str, weight: float) -> str:
     """Add a new assignment to an existing course. Use when the user asks to add an assignment.due_date must be in YYYY-MM-DD format."""
     try:
@@ -147,7 +149,7 @@ def add_assignment(course_name: str, title: str, due_date: str, weight: float) -
     except Exception as e:
         return f"Error adding assignment: {e}"
     
-@tool
+@mcp.tool()
 def add_note(course_name:str , note:str) -> int :
     '''gets coure name , note , and returns a 1 for confirmation'''
     try:
@@ -177,11 +179,6 @@ def add_note(course_name:str , note:str) -> int :
 
 
 if __name__ == "__main__" :
-    print(get_today())
-    print(get_courses())
-    print(get_assignments("Algorithms"))
-    print(add_course("Algorithms","D.r Dganit Armon",3))
-    print(add_assignment("Operating Systems","Forks and Exec","2027-01-08",3.5))
-    print(get_upcoming_deadlines(30))
-    print(add_note("OOP","Passed the course!\n"))
+    mcp.run(transport="streamable-http",port=8001,host="localhost")
+    
 

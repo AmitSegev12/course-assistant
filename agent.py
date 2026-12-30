@@ -23,12 +23,12 @@ agent=create_agent(
 
 #run 6 requests
 test_prompts = [
-    "אילו קורסים אני לומד?",
-    "הוסיפו את הקורס אתיקה, מרצה ד״ר דוד שטטר, 2 נק״ז",
-    "לקורס אתיקה הוסיפו מטלה ‘תרגיל בית 1’ לתאריך 15.1, משקל 10",
-    "הוסיפו את הקורס אתיקה שוב",
-    "לקורס מערכות הפעלה הוסיפו מטלה ‘תרגיל 1’ לתאריך 20.1, משקל 5",
-    "מה צריך להגיש בחודש הקרוב?"
+    "What courses am I taking?",
+    "Add the course Ethics, lecturer Dr. David Statter, 2 credits",
+    "For the course Ethics, add an assignment 'Homework 1' due on 15.1, weight 10",
+    "Add the course Ethics again",
+    "For the course Operating Systems, add an assignment 'Exercise 1' due on 20.1, weight 5",
+    "What is due in the upcoming month?",
     #"מה המטלות בקורס AI-Driven Programming?"
     #"ומתי צריך להגיש את הראשונה?"
 ]
