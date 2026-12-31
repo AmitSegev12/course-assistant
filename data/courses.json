@@ -11,17 +11,17 @@
   },
   {
     "name": "Databases",
-    "lecturer": "D.r Dganit armon",
+    "lecturer": "Dr. Dganit Armon",
     "credits": 3
   },
   {
     "name": "Algorithms",
-    "lecturer": "D.r Dganit Armon",
+    "lecturer": "Dr. Dganit Armon",
     "credits": 3
   },
   {
-    "name": "אתיקה",
-    "lecturer": "ד״ר דוד שטטר",
+    "name": "Ethics",
+    "lecturer": "Dr. David Statter",
     "credits": 2
   }
 ]

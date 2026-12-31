@@ -1,25 +1,31 @@
 [
   {
     "course": "AI-Driven Programming",
-    "title": "MCP Exercise",
-    "due": "2027-01-05",
+    "title": "Project Part 1",
+    "due": "2026-12-20",
     "weight": 15
   },
   {
-    "course": "Operating Systems",
-    "title": "Forks and Exec",
-    "due": "2027-01-08",
-    "weight": 3.5
+    "course": "AI-Driven Programming",
+    "title": "Project Part 2 - MCP",
+    "due": "2027-01-03",
+    "weight": 20
   },
   {
-    "course": "מערכות הפעלה",
-    "title": "תרגיל 1",
-    "due_date": "20.1",
-    "weight": 5.0
+    "course": "Databases",
+    "title": "SQL Exercise",
+    "due": "2027-01-10",
+    "weight": 10
   },
   {
-    "course": "אתיקה",
-    "title": "תרגיל בית 1",
+    "course": "Algorithms",
+    "title": "Homework 1",
+    "due": "2027-01-12",
+    "weight": 10
+  },
+  {
+    "course": "Ethics",
+    "title": "Homework 1",
     "due": "2027-01-15",
     "weight": 10.0
   }

@@ -1,28 +1,20 @@
+# ------4------
+import asyncio
+# ------4------
 from langchain.agents import create_agent
-from tools import get_today, get_courses , get_assignments ,get_upcoming_deadlines,add_course,add_assignment,add_note
+# ------4------ (נמחק: from tools import get_today, get_courses, get_assignments, get_upcoming_deadlines, add_course, add_assignment, add_note)
+from langchain.mcp import MCPAdapter
+# ------4------
 from dotenv import load_dotenv
-
 
 load_dotenv()
 
-
-#-------------------4.1--------------------------
-system_prompt=(
-        "You are a course assistant. Use the tools to answer. "
-        "Do NOT add a course that already exists. "
-        "Do NOT add an assignment to a course that does not exist."
-    )
-#-------------------4.1--------------------------
-
-#create agent with the model , tools and system prompt
-agent=create_agent(
-    model = "claude-sonnet-4-6",
-    tools = [get_today,get_courses , get_assignments ,get_upcoming_deadlines,add_course,add_assignment,add_note],
-    system_prompt = system_prompt
+system_prompt = (
+    "You are a course assistant. Use the tools to answer. "
+    "Do NOT add a course that already exists. "
+    "Do NOT add an assignment to a course that does not exist."
 )
 
-
-#run 6 requests
 test_prompts = [
     "What courses am I taking?",
     "Add the course Ethics, lecturer Dr. David Statter, 2 credits",
@@ -32,17 +24,33 @@ test_prompts = [
     "What is due in the upcoming month?",
 ]
 
-for prompt_text in test_prompts:
-    print(f"\nUser:{prompt_text}")
-    result = agent.invoke(
-        {"messages":[{"role":"user",
-        "content":prompt_text}]})
+# ------4------
+async def main():
+    async with MCPAdapter("http://localhost:8001/mcp") as adapter:
+        tools = await adapter.list_tools()
 
-    tools_used = [] #initializing new empty list to each request
-    for message in result["messages"]:
-        if getattr(message, "tool_calls", None):
-            for tool_call in message.tool_calls:
-                tools_used.append(tool_call["name"])
+        agent = create_agent(
+            model="claude-sonnet-4-6",
+            tools=tools,  # (נמחק: tools = [get_today, get_courses, get_assignments, get_upcoming_deadlines, add_course, add_assignment, add_note])
+            system_prompt=system_prompt
+        )
 
-    print("Tools used (in order):", tools_used) #prints the ordered list of the tools invoked for this prompt
-    print("Answer:", result["messages"][-1].content)
+        for prompt_text in test_prompts:
+            print(f"\nUser:{prompt_text}")
+            result = await agent.ainvoke(  # (נמחק: result = agent.invoke(...))
+                {"messages": [{"role": "user", "content": prompt_text}]}
+            )
+
+            tools_used = []
+            for message in result["messages"]:
+                if getattr(message, "tool_calls", None):
+                    for tool_call in message.tool_calls:
+                        tools_used.append(tool_call["name"])
+
+            print("Tools used (in order):", tools_used)
+            print("Answer:", result["messages"][-1].content)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+# ------4------
