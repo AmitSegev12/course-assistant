@@ -24,7 +24,7 @@ def convert_tools(mcp_tools):
 #asyncronic function
 async def run_agent(user_message:str):
 
-    #opens the http connect against the server.returns r for read from the server , and w to send messages to the server
+    #part 1-connects to the server and discovering the tools
     async with streamable_http_client("http://localhost:8001/mcp") as (r,w):
         async with ClientSession(r,w) as session:
             await session.initialize() #hand shake between the client and server.they make sure that they about the same protocol's version.
@@ -32,9 +32,10 @@ async def run_agent(user_message:str):
             mcp_tools = (await session.list_tools()).tools #sending request to the server-give me all the tools you are discover
             tools=convert_tools(mcp_tools) #saves the tools in the format that claude understands
 
-            #
+            #opens converstion history that starts with my question
             messages = [{"role": "user", "content": user_message}]
             print(f"\nUser: {user_message}")
+
 
             while True:
                 response = client.messages.create(
@@ -45,12 +46,12 @@ async def run_agent(user_message:str):
                 )
 
                 if response.stop_reason == "tool_use":
-                    messages.append({"role": "assistant", "content": response.content})
+                    messages.append({"role": "assistant", "content": response.content}) #saving in the history what claude asks for
                     tool_results = []
 
-                    for block in response.content:
-                        if block.type == "tool_use":
-                            result = await session.call_tool(block.name, block.input)
+                    for block in response.content: #moving about every block in Claude answer
+                        if block.type == "tool_use":#checking if this block is a request to start a tool
+                            result = await session.call_tool(block.name, block.input) #the client tells to the MCPServer run the tool block.name with the parameter block.input
                             print(f"Tool: {block.name}, args: {block.input}")
                             print(f"result.content: {result.content}")
 
@@ -61,7 +62,7 @@ async def run_agent(user_message:str):
                             })
 
                     messages.append({"role": "user", "content": tool_results})
-                else:
+                else: #when claude has all the data he needs , and not asks to activate a tool
                     for block in response.content:
                         if hasattr(block, "text"):
                             print(f"LLM: {block.text}")
