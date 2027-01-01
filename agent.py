@@ -1,4 +1,6 @@
 import asyncio
+import sys
+from pathlib import Path
 from langchain.agents import create_agent
 from langchain.mcp import MCPAdapter
 from dotenv import load_dotenv
@@ -13,7 +15,14 @@ system_prompt = (
 
 
 async def main():
-    async with MCPAdapter("http://localhost:8001/mcp") as adapter:
+    async with MCPAdapter({
+    "mcpServers": {
+        "courses": {
+            "command": sys.executable, #which program to run 
+            "args": [str(Path(__file__).parent / "mcp_server.py"), "stdio"],#giving the full path to the file mcp_server.py ,and the word stdio t otell the server runs in this I\O and not in HTTP.
+        }
+    }
+}) as adapter:
         tools = await adapter.list_tools()
 
         agent = create_agent(

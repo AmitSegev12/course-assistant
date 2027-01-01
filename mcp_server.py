@@ -3,6 +3,7 @@ from datetime import date,timedelta
 from pathlib import Path
 import json
 import os
+import sys
 
 mcp = MCPServer("courses")
 
@@ -179,6 +180,10 @@ def add_note(course_name:str , note:str) -> int :
 
 
 if __name__ == "__main__" :
-    mcp.run(transport="streamable-http",port=8001,host="localhost")
+    if len(sys.argv) > 1 and sys.argv[1] == "stdio":
+        mcp.run(transport="stdio")
+    else:
+        mcp.run(transport="streamable-http")
+    
     
 
