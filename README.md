@@ -1,29 +1,42 @@
 # Course Assistant Agent
 
-סוכן AI לניהול קורסים, מטלות ותאריכי הגשה המבוסס על **LangChain** וקריאה לכלים (`@tool`).  
-הסוכן מאפשר להציג קורסים ומטלות, להוסיף קורסים ומטלות חדשות, לבדוק תאריכי הגשה קרובים ולנהל הערות בקובצי JSON מקומיים.
+עוזר קורסים חכם לניהול קורסים,מטלות,תאריכי הגשה והערות בקבצי JSON מקומיים.
+הפרויקט מבוסס על סוכן AI שנבנה עם **LangChain** ומתקשר עם **MCP** , וניתן לעבוד מולו ישירות גם על **Claude Desktop** על אותם נתונים.
 
 ## מבנה הפרויקט
-- `agent.py` - הרצת הסוכן המלא והבדיקות.
-- `manual_loop.py` - מימוש לולאת הסוכן בצורה ידנית.
-- `tools.py` - הגדרת הכלים (get_today, get_courses , get_assignments ,get_upcoming_deadlines,add_course,add_assignment,add_note).
+- `agent.py` - הסוכן המקומי שמתחבר לשרת הMCP.
+- `discover_tools.py`- גילוי והצגת הכלים הזמינים משרת הMCP.
+- `mcp_loop.py` - מימוש לולאת הסוכן מול שרת הMCP
+- `mcp_server.py`- שרת הMCP שחושף ומריץ את הכלים מול קובצי הJSON.
 - `data/` - קבצי הנתונים המקומיים (`courses.json`, `assignments.json`, `notes.json`).
+- `screenshots/` - צילומי מסך המתעדים את ההרצה עם Claude Desktop.
 - `requirements.txt` - רשימת הספריות הנדרשות להרצה.
-- `submission.pdf` - דף ההגשה הכולל תשובות,טבלאות ותיעוד .
+- `submission2.pdf` - דף ההגשה הכולל תשובות,טבלאות ותיעוד .
 
 ## דרישות מוקדמות
 - Python 3.10 ומעלה
 - מפתח API תקף לספק ה־LLM (בקובץ `.env`)
+- התקנת Claude Desktop (לשימוש בכלים מתוך Claude)
 
 ## הוראות התקנה והרצה
 
 1. **שיבוט הריפוזיטורי וכניסה לתיקייה:**
    ```bash
-   git clone <https://github.com/AmitSegev12/course-assistant>
+   git clone https://github.com/AmitSegev12/course-assistant
    cd course-assistant
+   ```
 
-2.**להרצת הסוכן**
-py agent.py
+2. **הקמת סביבה וירטואלית והתקנת תלויות:**
+   ```powershell
+   py -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
 
-3.**להרצת הלולאה הידנית**
-py manual_loop.py
+3. **הגדרת משתני סביבה:**  
+   צרו קובץ `.env` בתיקיית השורש של הפרויקט והוסיפו בו את מפתח ה-API לספק ה-LLM.
+
+4. **הרצת הסוכן המקומי:**
+   ```powershell
+   py agent.py
+   ```
